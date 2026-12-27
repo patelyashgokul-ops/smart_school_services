@@ -1,0 +1,113 @@
+<odoo>
+  <menuitem id="menu_services" parent="smart_school_core.menu_school" name="Transport" sequence="40"/>
+  <record id="view_route_list" model="ir.ui.view">
+    <field name="name">school.route.list</field>
+    <field name="model">school.route</field>
+    <field name="arch" type="xml">
+      <list>
+        <field name="name"/>
+        <field name="bus"/>
+        <field name="trip"/>
+        <field name="capacity"/>
+        <field name="price"/>
+      </list>
+    </field>
+  </record>
+  <record id="view_route_form" model="ir.ui.view">
+    <field name="name">school.route.form</field>
+    <field name="model">school.route</field>
+    <field name="arch" type="xml">
+      <form>
+        <sheet>
+          <div class="alert alert-info" role="alert">Use one record per direction. Reference fees do not generate invoices.</div>
+          <group>
+            <group>
+              <field name="name"/>
+              <field name="bus"/>
+              <field name="trip"/>
+            </group>
+            <group>
+              <field name="capacity"/>
+              <field name="price"/>
+              <field name="company_id" groups="base.group_multi_company" readonly="1"/>
+            </group>
+          </group>
+          <separator string="Stops in trip order"/>
+          <field name="stop_ids">
+            <list editable="bottom">
+              <field name="sequence"/>
+              <field name="name"/>
+              <field name="time" widget="float_time"/>
+            </list>
+          </field>
+        </sheet>
+      </form>
+    </field>
+  </record>
+  <record id="action_route" model="ir.actions.act_window">
+    <field name="name">Bus routes</field>
+    <field name="res_model">school.route</field>
+    <field name="view_mode">list,form</field>
+  </record>
+  <menuitem id="menu_route" parent="menu_services" action="action_route" sequence="5"/>
+  <record id="view_bus_assignment_list" model="ir.ui.view">
+    <field name="name">school.bus.assignment.list</field>
+    <field name="model">school.bus.assignment</field>
+    <field name="arch" type="xml">
+      <list>
+        <field name="pupil"/>
+        <field name="route_id"/>
+        <field name="pickup_id"/>
+        <field name="drop_id"/>
+        <field name="date_from"/>
+        <field name="date_to"/>
+      </list>
+    </field>
+  </record>
+  <record id="view_bus_assignment_form" model="ir.ui.view">
+    <field name="name">school.bus.assignment.form</field>
+    <field name="model">school.bus.assignment</field>
+    <field name="arch" type="xml">
+      <form>
+        <sheet>
+          <div class="alert alert-info" role="alert">To change routes, shorten the old period with a reason and create a new assignment.</div>
+          <group>
+            <group>
+              <field name="year_id" readonly="id"/>
+              <field name="admission_no" readonly="id"/>
+              <field name="pupil"/>
+              <field name="route_id" readonly="id"/>
+              <field name="pickup_id" readonly="id" domain="[('route_id','=',route_id)]"/>
+            </group>
+            <group>
+              <field name="drop_id" readonly="id" domain="[('route_id','=',route_id)]"/>
+              <field name="date_from" readonly="id"/>
+              <field name="date_to"/>
+              <field name="change_reason" invisible="not id"/>
+              <field name="company_id" groups="base.group_multi_company" readonly="1"/>
+            </group>
+          </group>
+        </sheet>
+      </form>
+    </field>
+  </record>
+  <record id="view_bus_assignment_search" model="ir.ui.view">
+    <field name="name">school.bus.assignment.search</field>
+    <field name="model">school.bus.assignment</field>
+    <field name="arch" type="xml">
+      <search>
+        <field name="pupil"/>
+        <field name="admission_no"/>
+        <field name="year_id"/>
+        <field name="route_id"/>
+        <field name="trip"/>
+      </search>
+    </field>
+  </record>
+  <record id="action_bus_assignment" model="ir.actions.act_window">
+    <field name="name">Bus assignments</field>
+    <field name="res_model">school.bus.assignment</field>
+    <field name="view_mode">list,form</field>
+  </record>
+  <menuitem id="menu_bus_assignment" parent="menu_services" action="action_bus_assignment" sequence="10"/>
+</odoo>

@@ -1,0 +1,14 @@
+id,name,model_id,group_id/id,operation,domain
+school_year_transport,year transport,school.year,smart_school_services.group_transport,r,
+school_route_school,route school,school.route,,crud,"[('company_id', 'in', company_ids)]"
+school_route_admin,route admin,school.route,smart_school_core.group_manager,cru,
+school_route_head,route head,school.route,smart_school_core.group_principal,r,
+school_route_transport,route transport,school.route,smart_school_services.group_transport,cru,
+school_stop_school,stop school,school.stop,,crud,"[('company_id', 'in', company_ids)]"
+school_stop_admin,stop admin,school.stop,smart_school_core.group_manager,crud,
+school_stop_head,stop head,school.stop,smart_school_core.group_principal,r,
+school_stop_transport,stop transport,school.stop,smart_school_services.group_transport,crud,
+school_bus_assignment_school,bus.assignment school,school.bus.assignment,,crud,"[('company_id', 'in', company_ids)]"
+school_bus_assignment_admin,bus.assignment admin,school.bus.assignment,smart_school_core.group_manager,cru,
+school_bus_assignment_head,bus.assignment head,school.bus.assignment,smart_school_core.group_principal,r,
+school_bus_assignment_transport,bus.assignment transport,school.bus.assignment,smart_school_services.group_transport,cru,
